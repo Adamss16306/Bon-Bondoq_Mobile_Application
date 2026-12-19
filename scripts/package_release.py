@@ -24,7 +24,8 @@ def allowed(path):
     )
 
 def sources():
-    yield from (ROOT / name for name in ("README.md", "HANDOFF.md", ".gitignore", ".gitattributes"))
+    yield from (ROOT / name for name in ("README.md", "HANDOFF.md", ".gitignore", ".gitattributes",
+                                      "Dockerfile", ".dockerignore", "railway.json", ".github/workflows/verify.yml"))
     for directory in ("mobile", "backend", "docs", "scripts"):
         for folder, dirs, names in os.walk(ROOT / directory):
             dirs[:] = [d for d in dirs if d not in EXCLUDED_DIRS

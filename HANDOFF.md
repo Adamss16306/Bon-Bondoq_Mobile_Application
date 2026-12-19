@@ -1,5 +1,9 @@
 # Bon & Bondoq · Handoff for 19 December 2026
 
+## Classroom release — 19 December 2026
+
+The [public repository](https://github.com/Adamss16306/Bon-Bondoq_Mobile_Application) contains a one-origin Expo web export and Node 24 API, Dockerfile, Railway configuration and a [Windows classroom download](https://github.com/Adamss16306/Bon-Bondoq_Mobile_Application/releases/tag/v1.1.0-classroom.1). The [Linux verification](https://github.com/Adamss16306/Bon-Bondoq_Mobile_Application/actions/runs/50534883695) passed including container replacement with the same SQLite volume. Windows packaging passed an isolated registration and relaunch check and a simulated private-network QR page check. Physical phone and real Wi-Fi checks remain outstanding. A public GitHub repository or release does not supply the running API. For cloud hosting, follow the [Railway setup](README.md#preview-from-github).
+
 ## Repository preparation — 19 December 2026
 
 The active app and API belong in one repository. Start from the [checkout guide](README.md#start-from-a-github-checkout). The old extraction, design reference, machine reports, private history, signing credentials and databases stay local. A fresh checkout starts with an empty database. The [phone browser guide](README.md#open-in-a-phone-browser) covers a trusted local network. Cloud hosting is separate.

@@ -1,4 +1,17 @@
-# Bon & Bondoq · Authentication and order tracking
+# Bon & Bondoq
+
+## للطلاب | تجربة التطبيق بدون كتابة كود
+
+**[نزّل نسخة ويندوز الجاهزة (64 بت)](https://github.com/Adamss16306/Bon-Bondoq_Mobile_Application/releases/download/v1.1.0-classroom.1/Bon-Bondoq-Windows-x64.zip)** ثم فك ضغط الملف كاملًا. لا تحتاج لتثبيت Node.js أو Git لهذه النسخة.
+
+- **على الكمبيوتر** افتح `Start.cmd` واترك النافذة مفتوحة. إذا لم يفتح المتصفح تلقائيًا، افتح [التطبيق المحلي](http://127.0.0.1:8765).
+- **على الموبايل داخل الصف** يكفي جهاز ويندوز واحد. افتح `Start-Classroom.cmd` على شبكة خاصة موثوقة واضغط `Y`. اختر شبكة Wi-Fi إذا ظهر أكثر من خيار. وصّل الموبايل بنفس الشبكة وامسح رمز QR بالكاميرا. لا يحتاج الطلاب لتنزيل شيء على الهاتف. إذا كان الاتصال بين الأجهزة محظورًا جرّب نقطة اتصال خاصة.
+- **أول استخدام** اختر العربية واضغط «إنشاء حساب». استخدم اسمًا وبريدًا ورقم هاتف وهميًا يبدأ برمز البلد، وكلمة مرور للتجربة فقط. اختر فرع Mitte وجرّب إضافة منتج للسلة.
+- **بعد العرض** أغلق نافذة التشغيل. وضع الصف متاح على الشبكة المحلية فقط أثناء تشغيل الكمبيوتر. يستخدم HTTP وتُحفظ بياناته على جهاز العرض، منفصلة عن بيانات الوضع الفردي. لا تستخدم بيانات شخصية أو بطاقات حقيقية.
+
+[تحميل الكود المصدري](https://github.com/Adamss16306/Bon-Bondoq_Mobile_Application/archive/refs/heads/main.zip) · [خطوات تشغيل الكود](#start-from-a-github-checkout) · [إعداد الاستضافة](#preview-from-github)
+
+## Developer guide
 
 Expo SDK 58 / React Native / TypeScript; Arabic, German and English; EUR; light/dark themes. The active app is `mobile/` and its Node 24 + SQLite API is `backend/`. Accounts, roles, orders, points, offers and receipt claims are server-owned. Payments and fulfillment remain demonstrations: no money is charged, no drone is dispatched, and tracking stages are illustrative.
 
@@ -12,6 +25,18 @@ Use Node.js 24 and npm. Open a terminal **at the repository root** (the folder c
 - [Open in a phone browser](#open-in-a-phone-browser)
 - [Preview from GitHub](#preview-from-github)
 - [Use Expo Go or a development build](#run-on-a-physical-phone)
+
+### One local URL for the app and API
+
+After installing, run the following from the repository root. Node.js 24 serves the web export and the API at [localhost](http://127.0.0.1:8080). Stop with Ctrl+C. Rebuild after source changes. For live editing, use the two terminals below instead.
+
+```sh
+cd mobile
+npm run build:hosted
+npm run start:hosted
+```
+
+The full local SQLite database stays in `backend/data/` unless configured otherwise. The Windows download uses separate databases in `%LOCALAPPDATA%\Bon-Bondoq\data` and `%LOCALAPPDATA%\Bon-Bondoq\classroom`. The optional Wi-Fi launcher binds only the selected private IP on port 8766. Local HTTP can limit camera access. Avoid shared or public Wi-Fi.
 
 ## Run the current app on Windows
 
@@ -103,10 +128,20 @@ Open `http://192.168.1.50:8082` on the phone. Use that same URL on the computer 
 
 ## Preview from GitHub
 
-A repository stores the source. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves static files. The full app also needs the Node API and a writable SQLite database for accounts, orders and points.
+The Docker image serves Expo web and the existing Node API at one origin. Browser calls use `/api`. The repository can be cloned and run without a hosting account. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) cannot run the SQLite service.
 
-- For occasional development without a local clone, [create a Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository). The cloud workspace still needs Node 24, `npm ci` in `mobile/` and both services. Use [private port forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace) with a same-origin proxy for the API. Separate private ports can trigger GitHub authentication on browser API requests. Never put GitHub tokens in client variables. This is a development option, not a persistent public URL.
-- For a permanent phone link, host the Node API over HTTPS with persistent storage for `BB_DB`. Set `WEB_ORIGIN` to the exact HTTPS web origin. Set `EXPO_PUBLIC_API_URL` to the HTTPS API URL **before** running `npm run export:web` from `mobile/`. Serve `mobile/dist-web/` at the web domain root with an `index.html` fallback for client routes. A Pages project subpath would require additional routing and asset configuration. No host is configured by this repository.
+### Railway setup for the maintainer
+
+1. Connect this repository's `main` branch to a Railway service. Build from the repository root with the included Dockerfile and `railway.json`. Keep a single replica.
+2. Attach a [persistent volume](https://docs.railway.com/volumes/reference) at `/data` before starting. The server requires the Railway volume on Railway. It stores `bon-bondoq.sqlite` there, separate from local accounts. A new volume starts empty. Keep the volume across deployments.
+3. Generate a public HTTPS domain for the service using its assigned `PORT`. Verify `/api/health` returns `{"ok":true}`, then test registration, logout and login on a phone. Share the root HTTPS link with students. Never publish tokens, a local database or administrator credentials.
+4. Enable [GitHub autodeploys](https://docs.railway.com/deployments/github-autodeploys) with checks required before deployment. Monitor usage and make database backups before presenting. A repository push alone does not provision hosting.
+
+The GitHub Actions workflow builds a Linux container, checks the API, tests a mobile-sized Chrome session and verifies SQLite persistence in the mounted volume. For a local browser check, run `npm run test:hosted` in `mobile/` after `npm run build:hosted`. The browser test uses an isolated backend on port 4186.
+
+### Build the Windows download
+
+After a clean hosted build, run `python scripts/package_windows.py` from the repository root. It verifies the pinned [Node.js Windows x64 distribution](https://nodejs.org/dist/v24.24.0/), bundles the local launchers and notices, and writes `mobile/dist/Bon-Bondoq-Windows-x64.zip`. The packaged app creates its databases on first launch.
 
 ## Run on a physical phone
 
