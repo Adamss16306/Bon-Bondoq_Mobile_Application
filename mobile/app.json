@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Bon & Bondoq",
+    "slug": "bon-bondoq-demo",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bonbondoq.demo"
+    },
+    "android": {
+      "package": "com.bonbondoq.demo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#F7F6F0"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F6F0",
+          "image": "./assets/logo.png",
+          "imageWidth": 110
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
+        }
+      ],
+      "expo-font",
+      "expo-router"
+    ],
+    "scheme": "bonbondoq"
+  }
+}

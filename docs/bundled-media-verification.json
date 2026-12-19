@@ -1,0 +1,45 @@
+{
+  "sourceSha256": {
+    "hazelnut-opening.mp4": "19ef85cc943cc22503d70e3dc02f4311b1547cfc4b31c9768b564bf28be6d379",
+    "hazelnut-opening-cover.jpg": "a6c147fac65b822a19a3a12935d816e02455e95b46814ab2e6e473c0179c38d9",
+    "hero.mp4": "d106cb4970d105caf4e702c02df9553ada2bd37abe55350e651e83086f498e09",
+    "hero-cover.jpg": "5236f3d19c144c0c64a7d821f58a1637a37700f6dac85c66f1eda8211d186c1e",
+    "logo.png": "c35125ca07b3435d306d2b8584c2720f51f1a3f8c903c7ed6681bd04ecc935d3"
+  },
+  "native": {
+    "android": {
+      "bundle": "_expo/static/js/android/entry-c4dd734b36a5d0213ba7a07c70af9097.hbc",
+      "assets": {
+        "hazelnut-opening.mp4": "assets\\7d5c9c5e6f8040b3634c5abace71bc30",
+        "hazelnut-opening-cover.jpg": "assets\\1e6fe23e5df514b1aa782ccd7c943b3f",
+        "hero.mp4": "assets\\6fa784451e5997d8f61e7857fb5690bc",
+        "hero-cover.jpg": "assets\\576594cae91afb940430c4106ad69749",
+        "logo.png": "assets\\cf3877e1fd057ade55f3ba6760a9c70e"
+      }
+    },
+    "ios": {
+      "bundle": "_expo/static/js/ios/entry-a3cf3c8d2125f4a9b8b94866b45d8762.hbc",
+      "assets": {
+        "hazelnut-opening.mp4": "assets\\7d5c9c5e6f8040b3634c5abace71bc30",
+        "hazelnut-opening-cover.jpg": "assets\\1e6fe23e5df514b1aa782ccd7c943b3f",
+        "hero.mp4": "assets\\6fa784451e5997d8f61e7857fb5690bc",
+        "hero-cover.jpg": "assets\\576594cae91afb940430c4106ad69749",
+        "logo.png": "assets\\cf3877e1fd057ade55f3ba6760a9c70e"
+      }
+    }
+  },
+  "web": {
+    "hazelnut-opening.mp4": "assets\\assets\\hazelnut-opening.7d5c9c5e6f8040b3634c5abace71bc30.mp4",
+    "hazelnut-opening-cover.jpg": "assets\\assets\\hazelnut-opening-cover.1e6fe23e5df514b1aa782ccd7c943b3f.jpg",
+    "hero.mp4": "assets\\assets\\hero.6fa784451e5997d8f61e7857fb5690bc.mp4",
+    "hero-cover.jpg": "assets\\assets\\hero-cover.576594cae91afb940430c4106ad69749.jpg",
+    "logo.png": "assets\\assets\\logo.cf3877e1fd057ade55f3ba6760a9c70e.png"
+  },
+  "appIcon": {
+    "size": [
+      821,
+      821
+    ],
+    "originalLogoPixelsUnchanged": true
+  }
+}
