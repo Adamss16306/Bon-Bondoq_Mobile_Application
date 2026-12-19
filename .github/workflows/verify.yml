@@ -1,0 +1,38 @@
+name: Verify classroom app
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint && npm run typecheck && npm test
+      - name: Build and start the classroom image with an isolated volume
+        run: |
+          docker build -t bondoq ..
+          docker run -d --name classroom --mount source=student-test,target=/data -p 127.0.0.1:4186:8080 bondoq
+          curl --fail --retry-connrefused --retry 8 http://127.0.0.1:4186/api/health
+      - name: Verify the student experience on Chrome
+        env:
+          BB_TEST_CONTAINER: "1"
+        run: npm run test:hosted
+      - name: Confirm that the database survives a new container
+        run: |
+          docker stop classroom
+          docker run --rm --mount source=student-test,target=/data bondoq node -e "const db = new (require('node:sqlite').DatabaseSync)('/data/bon-bondoq.sqlite',{readOnly:true});require('node:assert').equal(db.prepare('SELECT count(*) AS n FROM accounts').get().n,1);db.close()"
+      - if: failure()
+        run: docker logs classroom || true

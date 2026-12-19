@@ -65,6 +65,7 @@ export function createBackend(
   path: string,
   options: {
     adminDomain?: string;
+    sameOrigin?: boolean;
     deliverReset?: (email: string, code: string) => void;
     weather?: typeof fetchWeather;
     push?: (messages: any[]) => Promise<any[]>;
@@ -255,12 +256,14 @@ export function createBackend(
     });
   const loginAttempts = new Map<string, { count: number; until: number }>();
   const server = createServer(async (req, res) => {
-    res.setHeader(
-      "Access-Control-Allow-Origin",
-      process.env.WEB_ORIGIN ?? "http://localhost:8082",
-    );
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
-    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,OPTIONS");
+    if (!options.sameOrigin) {
+      res.setHeader(
+        "Access-Control-Allow-Origin",
+        process.env.WEB_ORIGIN ?? "http://localhost:8082",
+      );
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
+      res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,OPTIONS");
+    }
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", "application/json");
     if (req.method === "OPTIONS") {

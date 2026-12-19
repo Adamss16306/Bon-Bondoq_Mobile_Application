@@ -289,7 +289,9 @@ export function SignInScreen() {
               login
                 ? "coffeeWelcome"
                 : register
-                  ? "joinUs"
+                  ? process.env.EXPO_PUBLIC_CLASSROOM === "1"
+                    ? "classroomHint"
+                    : "joinUs"
                   : forgot
                     ? "resetInfo"
                     : "useCode",

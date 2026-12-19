@@ -1,4 +1,9 @@
 export const journeyMessages = {
+  classroomHint: [
+    "مشروع طلابي. استخدم اسمًا وبريدًا ورقمًا وهميًا وكلمة مرور خاصة بالتجربة.",
+    "Studienprojekt. Verwende erfundene Kontaktdaten und ein eigenes Testpasswort.",
+    "Student project. Use fictional contact details and a unique test password.",
+  ],
   fieldRequired: [
     "هذا الحقل مطلوب.",
     "Bitte ausfüllen.",
